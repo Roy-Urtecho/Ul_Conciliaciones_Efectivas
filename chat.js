@@ -17,7 +17,7 @@ const chatTopics = {
     answer: 'Puede solicitar una cita por teléfono o WhatsApp. Nuestro equipo coordinará la fecha y la hora de la consulta con usted.'
   },
   equipo: {
-    terms: /\b(equipo|quienes son|quien atiende|roy|nazareth|bustillo|psicologa)\b/,
+    terms: /\b(equipo|quienes son|quien atiende|roy|nazaret|bustillo|psicologa)\b/,
     answer: () => [...document.querySelectorAll('#equipo figcaption')].map(profile => {
       const role = profile.querySelector('.role').textContent;
       return profile.textContent.slice(0, -role.length).trim() + ', ' + role.toLowerCase();

@@ -1,0 +1,224 @@
+:root {
+  --paper: #faf9f6;
+  --ink: #171717;
+  --gold: #dfac20;
+  --bronze: #765a12;
+  --rule: #d5d1c6;
+  --serif: "Baskervville", Georgia, serif;
+  font: 100%/1.6 "DM Sans", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, figure {margin: 0}
+a {color: inherit}
+button, summary {cursor: pointer}
+button {font: inherit}
+a:focus-visible, button:focus-visible, summary:focus-visible {outline: 3px solid #ad8120; outline-offset: 4px}
+.wrap {width: min(1240px, 88%); margin-inline: auto}
+.mast, .hero, footer {background: #171817; color: var(--paper)}
+.head, .foot, .brand, nav, .line {display: flex; align-items: center}
+.head, .foot {justify-content: space-between}
+.head {min-height: 90px; border-bottom: 1px solid #42423b; position: relative}
+.brand {gap: 12px; font: 1.55rem/1.05 var(--serif); text-decoration: none}
+.brand small {display: block; font: .67rem/1.9 "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: .13em}
+.mark {width: 41px; height: 42px; overflow: hidden; position: relative; mix-blend-mode: screen}
+.mark img {width: 83px; height: auto; position: absolute; left: -21px; top: -17px}
+nav {gap: clamp(16px, 3vw, 46px)}
+nav a, .foot a {text-decoration: none}
+nav a:hover, .foot a:hover {color: var(--gold)}
+#menu-toggle {
+  display: none;
+  flex: 0 0 44px;
+  min-height: 44px;
+  place-items: center;
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid #716f64;
+  border-radius: 4px;
+  padding: 0;
+}
+.menu-icon {display: grid; gap: 4px}
+.menu-icon span {display: block; width: 20px; height: 2px; background: currentColor}
+#menu-toggle[aria-expanded="true"] .menu-icon span:first-child {transform: translateY(6px) rotate(45deg)}
+#menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(2) {visibility: hidden}
+#menu-toggle[aria-expanded="true"] .menu-icon span:last-child {transform: translateY(-6px) rotate(-45deg)}
+.hero-inner {display: grid; grid-template-columns: 1.06fr 1fr; align-items: stretch; padding-block: clamp(34px, 4.4vw, 72px); gap: 6%}
+.hero-copy {align-self: center; padding-block: 22px}
+.eyebrow {color: var(--bronze); font-weight: 650; font-size: .77rem; letter-spacing: .16em; text-transform: uppercase; margin: 0 0 20px; display: flex; align-items: center; gap: 12px}
+.eyebrow::before {content: ""; width: 27px; height: 1px; background: currentColor}
+.hero .eyebrow, .contact .eyebrow {color: var(--gold)}
+h1, h2, h3, figcaption, .lead {font-family: var(--serif); font-weight: 400}
+h1 {font-size: clamp(3.3rem, 5.9vw, 5.65rem); line-height: .99; letter-spacing: -.055em}
+h1 em {color: #e1ba5b}
+.intro {max-width: 43ch; font-size: 1.12rem; color: #deddd7; margin: 24px 0 30px}
+.button {display: inline-block; background: var(--gold); color: #151510; text-decoration: none; font-weight: 650; padding: 13px 20px; transition: background .15s}
+.button:hover {background: #edbf46}
+.under {text-decoration-thickness: 1px; text-underline-offset: 5px; font-weight: 550}
+.hero .under {display: block; width: fit-content; margin-top: 18px; color: #e2dfd5; font-size: .9rem}
+.portrait {height: clamp(420px, 38vw, 565px); overflow: hidden; border-bottom: 3px solid var(--gold)}
+.portrait img, .team img {width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 41%}
+.section {padding-block: clamp(62px, 7vw, 110px)}
+h2 {font-size: clamp(2.5rem, 4.2vw, 4.2rem); line-height: 1.08; letter-spacing: -.045em}
+h3, figcaption {font-size: clamp(1.55rem, 2.1vw, 2.1rem); line-height: 1.15}
+.services {margin-top: 38px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4%}
+.services article {border-top: 2px solid #b99b56; padding-block: 24px; display: flex; flex-direction: column; align-items: start}
+.services p {flex: 1; color: #505147}
+.services a {color: var(--bronze)}
+.faq {background: #eeece6}
+.firm {
+  background-color: #252623;
+  background-image: linear-gradient(rgb(0 0 0 / .66), rgb(0 0 0 / .78)), url("assets/imagenes/reunion-firma.png");
+  background-position: center;
+  background-size: cover;
+  color: var(--paper);
+}
+.firm-copy {max-width: 68ch; margin-inline: auto; text-align: center}
+.firm-copy .eyebrow {justify-content: center; margin-bottom: 10px; color: #f0ce71}
+.firm-copy .lead {margin-top: 16px}
+.firm-copy .lead + p {margin: 12px 0 0}
+.split {display: grid; grid-template-columns: .9fr 1.1fr; gap: 9%}
+.split p:last-child {margin-bottom: 0}
+.lead {font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1.28; margin: 0}
+.team {display: grid; grid-template-columns: 1fr 1fr; gap: 4%; margin-top: 38px}
+.team img {height: auto; aspect-ratio: 1.32; object-position: 50% 25%}
+figcaption {margin-top: 16px}
+.role {display: block; margin-top: 6px; font: 400 1rem/1.5 "DM Sans", "Segoe UI", sans-serif; color: var(--bronze)}
+details {border-top: 1px solid #b5b2a5}
+details:last-child {border-bottom: 1px solid #b5b2a5}
+summary {padding: 17px 0; font-weight: 600}
+details p {margin: 0; padding-bottom: 20px}
+.contact {background: #252623; color: var(--paper)}
+.contact .split {align-items: center}
+.contact p {max-width: 46ch}
+.lines {border-top: 1px solid #696a61; padding-top: 23px}
+.line {flex-wrap: wrap; gap: 14px; padding: 15px 0; border-bottom: 1px solid #696a61}
+.line-person {margin-right: auto}
+.line-person span, .choices .button span {display: block; font-size: .9rem}
+.line a, .contact .under {color: #f0ce71; text-underline-offset: 4px}
+.foot {padding-block: 24px; gap: 14px; font-size: .9rem}
+dialog {width: min(420px, 90vw); border: 0; padding: 38px 28px; background: var(--paper); color: var(--ink)}
+dialog::backdrop {background: #000a}
+dialog h2 {font-size: 2.3rem}
+.choices {display: grid; gap: 9px; text-align: center}
+.close {position: absolute; right: 12px; top: 7px; border: 0; background: transparent; font-size: 1.7rem}
+.skip {position: absolute; left: 10px; top: -200px; background: white; padding: 8px; z-index: 10}
+.skip:focus {top: 10px}
+.chat-launch {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: max(18px, env(safe-area-inset-right));
+  inset-block-end: max(18px, env(safe-area-inset-bottom));
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+.chat-launch[hidden] {display: none}
+body:has(.chat-launch:not([hidden])) .foot {padding-bottom: 82px}
+.chat {
+  width: min(440px, calc(100% - 24px));
+  max-height: min(630px, calc(100% - 24px));
+  max-height: min(630px, calc(100dvh - 24px));
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.chat[open] {display: grid; grid-template-rows: auto minmax(0, 1fr) auto}
+.chat-head {display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--ink); color: var(--paper); padding: 14px 16px}
+.chat-head h2 {font-size: clamp(1.25rem, 4vw, 1.55rem); letter-spacing: -.02em}
+.chat-close {min-width: 38px; min-height: 38px; border: 1px solid #71716a; border-radius: 4px; color: inherit; background: transparent; font-size: 1.4rem}
+.chat-log {min-height: 0; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; background: #eeece6}
+.chat-log p {max-width: 95%; width: fit-content; margin: 0 0 10px; padding: 9px 12px; border-radius: 5px; overflow-wrap: anywhere}
+.chat-log p:last-child {margin-bottom: 0}
+.chat-reply {background: var(--paper)}
+.chat-reply a {display: inline-block; margin-top: 4px; color: var(--bronze); text-underline-offset: 3px}
+.chat-log .chat-question {margin-inline-start: auto; background: var(--ink); color: var(--paper)}
+.chat-actions {padding: 12px 16px 14px}
+.chat-topics, .chat-form {display: flex; gap: 7px}
+.chat-topics {flex-wrap: wrap; margin-bottom: 10px}
+.chat-topics button {
+  border: 1px solid #b5b2a5;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 7px 9px;
+  font-size: .875rem;
+}
+.chat-topics button:hover {background: #eeece6}
+.chat-form input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #9b988e;
+  border-radius: 4px;
+  padding: 9px;
+  font: inherit;
+}
+.chat-form input:focus-visible {outline: 2px solid var(--bronze); outline-offset: 1px}
+.chat-form .button {border: 0; border-radius: 4px; padding: 9px 13px}
+.chat-actions > a {display: inline-block; margin-top: 8px; font-size: .875rem}
+@media (prefers-reduced-motion: no-preference) {
+  :root {--ease-out: cubic-bezier(0.23, 1, 0.32, 1)}
+  html {scroll-behavior: smooth}
+
+  .hero h1, .hero .intro {
+    animation: enter .45s var(--ease-out) backwards;
+  }
+  .hero .intro {animation-delay: .06s}
+  .portrait img {animation: portrait-enter .6s var(--ease-out) backwards}
+  .is-visible {
+    animation: enter .42s var(--ease-out) var(--reveal-delay, 0s) backwards;
+  }
+  .team figure:nth-child(2) {--reveal-delay: .06s}
+
+  @keyframes enter {
+    from {opacity: .35; transform: translateY(12px)}
+  }
+  @keyframes portrait-enter {
+    from {opacity: .45; transform: scale(1.035)}
+  }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .services article:nth-child(2) {--reveal-delay: .06s}
+  .services article:nth-child(3) {--reveal-delay: .12s}
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #menu a {position: relative}
+  #menu a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -4px;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .18s var(--ease-out);
+  }
+  #menu a:hover::after {transform: scaleX(1)}
+  .button {transition: background .15s, transform .15s var(--ease-out)}
+  .button:hover {transform: translateY(-2px)}
+  .button:active {transform: translateY(0)}
+}
+@media (max-width: 760px) {
+  .head {min-height: 76px; flex-wrap: wrap; padding-block: 12px}
+  #menu {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 10px;
+  }
+  #menu a {display: flex; align-items: center; min-height: 44px; border-top: 1px solid #42423b}
+  .js #menu-toggle {display: grid}
+  .js #menu {display: none}
+  .js #menu.open {display: flex}
+  .hero-inner, .split, .services {grid-template-columns: 1fr}
+  .hero-inner {gap: 30px; padding-block: 25px 36px}
+  .hero-copy {padding: 12px 0 0}
+  .portrait {height: auto; aspect-ratio: 1.32}
+  .split {gap: 30px}
+  .services {gap: 0; margin-top: 24px}
+  .services article {padding: 20px 0 26px}
+  .team img {aspect-ratio: .83}
+  figcaption {font-size: 1.28rem}
+  .foot {align-items: start; flex-direction: column}
+}
